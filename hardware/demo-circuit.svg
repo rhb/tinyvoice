@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1d2733">
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="40" y="44" font-size="24" font-weight="bold">Voice changer demo circuit</text>
+<text x="40" y="70" fill="#5a6775">All signals are 3.3 V. No soldering beyond the mic's header.</text>
+<g fill="none" stroke-width="4">
+<path d="M270 170H470" stroke="#d33a2c"/><path d="M270 210H470" stroke="#30363d"/>
+<path d="M270 250H470" stroke="#2f6fd0"/><path d="M270 290H470" stroke="#d98a00"/>
+<path d="M270 330H470" stroke="#30363d"/>
+<path d="M740 250H890" stroke="#2f6fd0"/><path d="M740 290H890" stroke="#d98a00"/>
+<path d="M740 170H890" stroke="#d33a2c"/><path d="M740 210H890" stroke="#30363d"/>
+<path d="M740 390H890" stroke="#7a3fb0"/>
+<path d="M605 440V510" stroke="#7a3fb0"/>
+</g>
+<g fill="#f3f6fa" stroke="#1d2733" stroke-width="2">
+<rect x="40" y="110" width="230" height="250" rx="10"/>
+<rect x="470" y="110" width="270" height="330" rx="10"/>
+<rect x="890" y="110" width="270" height="490" rx="10"/>
+<rect x="490" y="510" width="230" height="90" rx="10"/>
+</g>
+<g font-weight="bold" font-size="18">
+<text x="60" y="140">PDM mic breakout</text><text x="490" y="140">TT Audio Pmod</text>
+<text x="910" y="140">TT demo board</text><text x="510" y="545">Powered speaker</text></g>
+<g text-anchor="end"><text x="256" y="176">3V</text><text x="256" y="216">GND</text><text x="256" y="256">CLK</text><text x="256" y="296">DAT</text><text x="256" y="336">SEL</text></g>
+<g><text x="484" y="176">pin 6: 3V3</text><text x="484" y="216">pin 5: GND</text><text x="484" y="256">pin 1</text><text x="484" y="296">pin 2</text><text x="484" y="336">pin 11: GND</text></g>
+<g text-anchor="end"><text x="726" y="256">pin 1</text><text x="726" y="296">pin 2</text><text x="726" y="396">pin 10</text></g>
+<g><text x="904" y="176">3V3</text><text x="904" y="216">GND</text><text x="904" y="256">uio[0] mic clock, 2.5 MHz</text><text x="904" y="296">uio[1] mic data</text><text x="904" y="396">uio[7] audio, 1 bit</text></g>
+<text x="484" y="396" fill="#5a6775">buffer + filter</text>
+<g fill="#5a6775" font-size="14"><text x="60" y="164">Adafruit 3492</text>
+<text x="370" y="156" text-anchor="middle">female header</text><text x="815" y="156" text-anchor="middle">bidir Pmod</text>
+<text x="620" y="480">3.5 mm audio cable</text><text x="510" y="572">Set the J4 jumper to</text><text x="510" y="590">headphone, not piezo</text></g>
+<g><text x="910" y="450" font-weight="bold">Voice switches, ui[0] to ui[3]</text><text x="910" y="474">robot, drive-thru, wobble, drunk</text>
+<text x="910" y="512" font-weight="bold">Seven-segment mouth</text><text x="910" y="536">opens when you talk</text>
+<text x="910" y="574" font-weight="bold">Project clock: 10 MHz</text></g>
+</svg>

@@ -4,6 +4,7 @@
     python3 sim/listen.py                    # sample voice, every mode
     python3 sim/listen.py me.wav             # your voice, every mode
     python3 sim/listen.py me.wav robot       # one mode
+    python3 sim/listen.py me.wav demo        # what the chip does by itself
     python3 sim/listen.py me.wav 0x05        # raw switch value
 """
 import subprocess
@@ -21,7 +22,9 @@ FS = 39062.5
 MODES = {
     "normal": 0x00, "robot": 0x01, "drive_thru": 0x02, "wobble": 0x04,
     "drunk": 0x08, "broken_robot": 0x03, "pure_one_gate_robot": 0x41,
-    "secret": 0x0F,
+    "secret_raspberry": 0x0F, "secret_burp": 0x1F,
+    "secret_trombone": 0x2F, "secret_whistle": 0x3F,
+    "demo": 0x4F,
 }
 
 
@@ -72,12 +75,14 @@ def main():
     OUT.mkdir(exist_ok=True)
     exe, pcm = build(), load(wav, -28)
     for name, sw in todo.items():
-        y, _ = run(exe, pcm, sw)
+        # Demo mode ignores the mic, so give it 15 seconds of nothing.
+        demo = sw & 0x4F == 0x4F
+        y, _ = run(exe, np.zeros(int(15 * FS), "<i2") if demo else pcm, sw)
         peak = np.abs(y).max()
         rms = np.sqrt(np.mean(y ** 2))
         out = OUT / f"{wav.stem}_{name}.wav"
         # Pure mode has no gain, so raise it here to make it audible.
-        z = y / peak * 0.9 if sw & 0x40 else y
+        z = y / peak * 0.9 if sw & 0x40 and not demo else y
         wavfile.write(out, 40000, (np.clip(z, -1, 1) * 32000).astype(np.int16))
         print(f"{name:22s} switches {sw:08b}  peak {peak:.2f}  rms {rms:.3f}  {out.name}")
 

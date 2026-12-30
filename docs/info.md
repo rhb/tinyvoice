@@ -16,7 +16,22 @@ In pure mode, the chip skips the filter and gain. The robot voice is then a sing
 | ui[6] | Pure | One-gate signal path, no gain |
 | ui[7] | Mic edge | Reads the mic on the other clock edge |
 
-Robot, drive-thru, wobble and drunk can be combined. Turning on all four does something else.
+Robot, drive-thru, wobble and drunk can be combined. Turning on all four starts the secret mode.
+
+### Secret mode
+
+Turn on ui[0] to ui[3] together. Your voice goes silent, and each time you speak up, the chip answers with a sound. The pitch switches pick which one.
+
+| ui[5:4] | Sound |
+|---|---|
+| 00 | Raspberry |
+| 01 | Burp |
+| 10 | Sad trombone |
+| 11 | Slide whistle |
+
+### Demo mode
+
+Turn on ui[6] as well as ui[0] to ui[3]. The chip plays the four sounds in turn, at random intervals, with no mic. It also listens to its own output, so the mouth moves along.
 
 The seven-segment display is a mouth that opens when you talk. The decimal point shows the robot carrier.
 
@@ -28,6 +43,8 @@ The seven-segment display is a mouth that opens when you talk. The decimal point
 4. Turn on ui[0] and talk again.
 
 If you hear only noise, turn on ui[7].
+
+If you hear nothing, try demo mode. It needs only the audio Pmod. If demo mode makes sounds and the mouth moves, the chip works and the problem is the mic or its wiring.
 
 ## External hardware
 

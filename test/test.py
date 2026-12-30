@@ -138,3 +138,26 @@ async def test_secret(dut):
 
     assert swing(quiet) < 0.02
     assert swing(reply) > 0.4
+
+
+@cocotb.test()
+async def test_secret_sounds_differ(dut):
+    """The pitch switches pick the sound. Check two with a known pitch."""
+    for pitch, freq in ((0x20, 233.7), (0x30, 540.0)):  # trombone, whistle
+        await start(dut, SECRET | pitch)
+        await align(dut)
+        await mic(dut, 2000)
+        await align(dut)
+        _, reply, _ = await mic(dut, 50000, 0.1)
+        level = tone(reply[7000:], freq)
+        dut._log.info(f"{freq} Hz level {level:.3f}")
+        assert level > 0.2
+
+
+@cocotb.test()
+async def test_demo_ignores_mic(dut):
+    """Demo mode listens to itself, so a loud mic must not open the mouth."""
+    await start(dut, SECRET | PURE)
+    await align(dut)
+    _, _, pins = await mic(dut, 10000, 0.3)
+    assert pins[-1] & 0x7F == 0b1000000

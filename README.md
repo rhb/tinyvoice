@@ -6,7 +6,7 @@ It is a [Tiny Tapeout](https://tinytapeout.com) project for the IHP 27a shuttle 
 
 ## Listen first
 
-[docs/demo-reel.mp3](docs/demo-reel.mp3) plays one sentence through a simulation of the chip, in this order: normal, robot, drive-thru, wobble, drunk, broken robot, one-gate robot, secret.
+[docs/demo-reel.mp3](docs/demo-reel.mp3) plays one sentence through a simulation of the chip, in this order: normal, robot, drive-thru, wobble, drunk, broken robot, one-gate robot, raspberry, burp, sad trombone, slide whistle, then 15 seconds of the chip entertaining itself.
 
 To hear your own voice, record a WAV file and run:
 
@@ -44,7 +44,7 @@ cd test && make
 - [ ] Tested on an FPGA with a real mic (run the `fpga` action by hand to build it)
 - [ ] Submitted to Tiny Tapeout
 
-The logic takes about 21,600 square microns before layout. That is about 69% of one tile, too full to route safely, so the project is set to two tiles (`1x2`).
+The logic takes about 24,300 square microns before layout. That is about 39% of the two tiles (`1x2`) the project uses.
 
 ## Before you submit
 

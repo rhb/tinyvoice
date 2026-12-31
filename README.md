@@ -36,15 +36,17 @@ pip install -r test/requirements.txt
 cd test && make
 ```
 
+The 23 tests take about 5 minutes. cocotb 2.1 needs Python 3.14 or older.
+
 ## Status
 
 - [x] Design written and simulated
-- [x] Tests pass on the source and on a trial synthesis with the IHP cells
-- [ ] GitHub `gds` action passes, which does the real layout
+- [x] Tests pass on the source and on the gate-level netlist with the IHP cells
+- [x] GitHub `gds` action passes, which does the real layout, the timing checks and the Tiny Tapeout precheck
 - [ ] Tested on an FPGA with a real mic (run the `fpga` action by hand to build it)
 - [ ] Submitted to Tiny Tapeout
 
-The logic takes about 24,300 square microns before layout. That is about 39% of the two tiles (`1x2`) the project uses.
+The layout uses 64% of the two tiles (`1x2`). The slowest path has 57 ns to spare in the 100 ns clock period.
 
 ## Before you submit
 

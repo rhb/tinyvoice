@@ -9,7 +9,13 @@ module tb ();
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
   initial begin
     $dumpfile("tb.fst");
+`ifdef GL_TEST
+    // Ports only. A dump of every net in the netlist makes the gate-level
+    // run more than two times slower.
+    $dumpvars(1, tb);
+`else
     $dumpvars(0, tb);
+`endif
     #1;
   end
 

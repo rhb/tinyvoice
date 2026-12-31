@@ -1,6 +1,6 @@
 ## How it works
 
-A PDM microphone sends 1 bit at a time, where 1 means +1 and 0 means -1. The chip clocks the mic at 2.5 MHz, turns the bits into samples at 39 kHz, removes the mic's DC offset, and applies a gain of 8. It then changes the voice and converts the result back to a 1-bit audio output.
+A PDM microphone sends 1 bit at a time, where 1 means +1 and 0 means -1. The chip clocks the mic at 2.5 MHz, turns the bits into samples at 39 kHz, removes the mic's DC offset, and applies a gain of 8. It then changes the voice and converts the result back to a 1-bit audio output. After reset, the voice path stays silent for 26 ms while the mic wakes up.
 
 The robot voice multiplies your voice by a low-frequency square wave. This is ring modulation, the effect behind many classic TV robots.
 

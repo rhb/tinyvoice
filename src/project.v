@@ -66,12 +66,16 @@ module tt_um_rhb_voice_changer (
 
   // Track and remove the mic's DC offset. Without this the ring modulator
   // turns the offset into a loud buzz.
-  reg signed [19:0] dc_acc;
-  wire signed [13:0] dc = {{2{dc_acc[19]}}, dc_acc[19:8]};
-  // The filter needs a few samples to fill. Stay silent until then, or the
-  // chip thumps (and sets off the secret mode) at power-up.
-  reg [1:0] warm;
-  wire signed [13:0] ac = (&warm) ? pcm - dc : 14'sd0;
+  // A mic pin that stays high gives dc = +2048, so dc_acc must hold 2^19.
+  reg signed [20:0] dc_acc;
+  wire signed [13:0] dc = {dc_acc[20], dc_acc[20:8]};
+  // A mic can need 10 ms from its first clock to good data. Stay silent for
+  // 1024 samples (26 ms), then start the DC tracker at the level the mic has.
+  // Otherwise the chip thumps (and sets off the secret mode) at power-up.
+  reg [13:0] lfo;                      // sample counter, wraps at 2.4 Hz
+  reg        warm;
+  wire       warm_end = ~warm & (&lfo[9:0]);
+  wire signed [13:0] ac = warm ? pcm - dc : 14'sd0;
 
   // Fixed gain of 8, with saturation to +/-255.
   wire signed [8:0] sat = (ac >  14'sd255) ?  9'sd255 :
@@ -79,7 +83,6 @@ module tt_um_rhb_voice_changer (
 
   // ---------------------------------------------------------------- random bits
   reg [15:0] lfsr;
-  reg [13:0] lfo;                      // wraps at 2.4 Hz
   reg [4:0]  drunk;                    // new random pitch about 10 times a second
   wire [4:0] sweep = lfo[13] ? ~lfo[12:8] : lfo[12:8];
 
@@ -180,13 +183,16 @@ module tt_um_rhb_voice_changer (
         int2 <= int2_n;
       end
       if (sample_tick) begin
-        if (!(&warm)) warm <= warm + 1'b1;
+        if (warm_end) warm <= 1'b1;
         comb1  <= int2_n;
         comb2  <= d1;
-        dc_acc <= dc_acc + {{6{ac[13]}}, ac};
-        // Mixing in the mic bit makes the sequence depend on the room.
+        if (warm_end)     dc_acc <= {pcm[12:0], 8'd0};
+        else              dc_acc <= dc_acc + {{7{ac[13]}}, ac};
+        // Mixing in the mic bit makes the sequence depend on the room. Not in
+        // demo mode: there the bit is constant in a pause, and the sequence
+        // then has short loops that never start a sound.
         lfsr   <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]
-                               ^ (mic & lfsr[7])};
+                               ^ (mic & lfsr[7] & ~demo)};
         if (lfsr == 16'd0) lfsr <= 16'hACE1;
         lfo    <= lfo + 1'b1;
         phase  <= phase + {4'd0, step};
